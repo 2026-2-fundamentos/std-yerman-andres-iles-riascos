@@ -1,3 +1,6 @@
+import pandas as pd
+
+
 def pregunta_07():
     """
     Para cada valor distinto de la segunda columna (`value`), construya la
@@ -10,5 +13,12 @@ def pregunta_07():
 
         [(0, ["C"]), (1, ["E", "B", "E"]), (2, ["A", "E"]), ...]
     """
+    df = pd.read_csv("data/data.csv.gz", sep="\t", header=None)
 
-    raise NotImplementedError
+    agrupado = (
+        df.groupby(1)[0]
+        .apply(list)
+        .sort_index()
+    )
+
+    return [(int(valor), letras) for valor, letras in agrupado.items()]
