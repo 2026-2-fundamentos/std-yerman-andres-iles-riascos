@@ -8,5 +8,19 @@ def pregunta_04():
 
         [("01", 3), ("02", 4), ("03", 2), ...]
     """
+    import gzip
+    import re
+    from collections import Counter
 
-    raise NotImplementedError
+    conteo = Counter()
+    with gzip.open("data/data.csv.gz", "rt") as f:
+        for line in f:
+            parts = re.split(r"[\t,;\s]+", line.strip())
+            if len(parts) < 3:
+                continue
+            fecha = parts[2].split("-")
+            if len(fecha) != 3:
+                continue  # omite encabezado u otras filas sin fecha
+            conteo[fecha[1]] += 1
+
+    return sorted(conteo.items())
