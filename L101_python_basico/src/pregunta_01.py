@@ -1,11 +1,17 @@
 def pregunta_01():
-    """
-    Calcule la suma de los valores de la segunda columna (`value`) del
-    archivo `data/data.csv.gz` y retorne el resultado como un número entero.
+    
+    import gzip
+    import re
 
-    Ejemplo del formato de la respuesta:
+    total = 0
+    with gzip.open("data/data.csv.gz", "rt") as f:
+        for line in f:
+            parts = re.split(r"[\t,;\s]+", line.strip())
+            if len(parts) < 2:
+                continue
+            try:
+                total += int(parts[1])
+            except ValueError:
+                continue  
 
-        214
-    """
-
-    raise NotImplementedError
+    return total

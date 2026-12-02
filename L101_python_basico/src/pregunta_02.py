@@ -8,5 +8,19 @@ def pregunta_02():
 
         [("A", 8), ("B", 7), ("C", 5), ...]
     """
+    import gzip
+    import re
+    from collections import Counter
 
-    raise NotImplementedError
+    conteo = Counter()
+    with gzip.open("data/data.csv.gz", "rt") as f:
+        for line in f:
+            parts = re.split(r"[\t,;\s]+", line.strip())
+            if len(parts) < 2:
+                continue
+            letra = parts[0]
+            if letra.lower() == "letter":  # omite el encabezado
+                continue
+            conteo[letra] += 1
+
+    return sorted(conteo.items())
